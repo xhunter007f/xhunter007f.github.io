@@ -1,12 +1,10 @@
 CACHE MANIFEST 
-# xHunter007 branding refresh 2026-11-25
 
 CACHE: 
-../IMG-20261125-WA0000.jpg
 ../img.jpg
 ../style.css
 frontend.js
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.3.bin
 index.html
 jb2.js
 OystersMenu-v1.3.8-v1.00.bin
@@ -60,5 +58,3 @@ WildeModz-1.46.bin
 
 NETWORK: 
 * 
-
-# xHunter007 full-background layout refresh 2026-11-25

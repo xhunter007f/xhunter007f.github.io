@@ -2,64 +2,12 @@
 <html>
 <head>
 <title>PS4 Exploit Host by xHunter007</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
 <style>
-/* Requested G2ALL display adjustments only: raise and slightly shrink xHunter007;
-   widen the background very slightly while keeping it centered. */
-#xhunter-brand {
-    top: clamp(14px, 2vh, 24px) !important;
-    font-size: clamp(24px, 4vw, 46px) !important;
-}
-
-/* Presentation only: keep the exploit loader and firmware routing untouched. */
-#menu {
-    display: block;
-}
-#host-title {
-    color: #f4eaff;
-    text-shadow: 0 0 7px rgba(255, 54, 199, .8), 0 0 16px rgba(45, 220, 255, .45);
-}
-#msgs {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin: 8px auto 10px !important;
-    padding: 6px 12px;
-    text-align: center !important;
-    overflow-wrap: anywhere;
-    font-size: clamp(16px, 2.5vw, 25px) !important;
-    line-height: 1.35;
-}
-#special-thanks {
-    margin: 8px 0 4px !important;
-    font-size: clamp(10px, 1.25vw, 13px) !important;
-    line-height: 1.6;
-    color: #e8fff8;
-}
-#designed-by {
-    margin: 5px 0 0 !important;
-    font-size: 11px !important;
-    line-height: 1.4;
-    color: rgba(232, 255, 248, .78);
-}
-#designed-by span {
-    color: #C77DFF;
-    text-shadow: 0 0 7px #A020F0, 0 0 15px #7B2CFF;
-    font-weight: 900;
-}
-@media (max-width: 600px) {
-    #msgs {
-        font-size: 15px !important;
-        padding: 6px 8px;
-    }
-    #special-thanks {
-        font-size: 9px !important;
-    }
-    #designed-by {
-        font-size: 9px !important;
-    }
-}
+#xhunter-brand { top: clamp(14px, 2vh, 24px) !important; font-size: clamp(24px, 4vw, 46px) !important; }
+#host-title { margin: 5px auto !important; font-size: clamp(14px, 2.2vw, 22px) !important; color: #e8fff8; }
+#msgs { margin: 8px auto !important; padding: 8px 10px; font-size: clamp(14px, 2.3vw, 22px) !important; line-height: 1.4; }
+#special-thanks { margin: 5px auto !important; font-size: 10px !important; }
 </style>
 </head>
 <body>
@@ -84,12 +32,8 @@ if (!isPS4) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
             window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            window.location.replace("cache900.html");
-        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            window.location.replace("cachecss.html");
-        } else if (fwNum >= 11.50 && fwNum <= 14.02) {
-            window.location.replace("cacheslopkit.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
                 msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
@@ -109,185 +53,22 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
-        else if (fwNum >= 9.00 && fwNum <= 9.60) {
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
             var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "900/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            var script = document.createElement('script');
-            script.src = "css/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    doJb();
-                }, 500);
-            };
-            document.head.appendChild(script);
-        }
-        else if (fwNum == 11.50 || fwNum == 11.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/chain_lapse.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 12.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/jb.js";
+            script.src = "wobkot/main.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
     }
 }
 </script>
-<div id="menu">
-  <h1 id="host-title">PS4 GoldHEN Exploit Host</h1>
-  <h1 id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-</div>
-
-<style>
-/* xHunter007 original Vice City-inspired sound control */
-#xh-audio-toggle {
-    position: fixed;
-    right: 18px;
-    bottom: 16px;
-    z-index: 9999;
-    padding: 9px 14px;
-    border: 1px solid rgba(255, 72, 210, .9);
-    border-radius: 5px;
-    color: #fff2fc;
-    background: rgba(20, 5, 28, .88);
-    box-shadow: 0 0 10px rgba(255, 45, 205, .45), inset 0 0 10px rgba(255, 45, 205, .12);
-    font: bold 12px Arial, sans-serif;
-    letter-spacing: 1.5px;
-    text-shadow: 0 0 7px #ff35ce;
-}
-#xh-audio-toggle:focus { outline: 2px solid #55eaff; }
-</style>
-<button id="xh-audio-toggle" type="button" aria-pressed="false">♪ SOUND OFF</button>
+<div id="xhunter-brand">xHunter007</div><div id="menu"><h1 id="host-title">PS4 GoldHEN Exploit Host</h1>
+<hr>
+<br>
+<h1 id="msgs">Loading GoldHEN v2.4b19.3... Please Wait</h1>
+<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
 <script>
-(function () {
-    var button = document.getElementById("xh-audio-toggle");
-    if (!button) return;
-    var enabled = false;
-    var player = null;
-    var autoStartPending = true;
-
-    function makeToneData(frequencies, duration) {
-        var rate = 22050;
-        var count = Math.floor(rate * duration);
-        var bytes = new Uint8Array(44 + count * 2);
-        var view = new DataView(bytes.buffer);
-        function writeText(offset, value) {
-            for (var i = 0; i < value.length; i++) bytes[offset + i] = value.charCodeAt(i);
-        }
-        writeText(0, "RIFF");
-        view.setUint32(4, 36 + count * 2, true);
-        writeText(8, "WAVE");
-        writeText(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, rate, true);
-        view.setUint32(28, rate * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeText(36, "data");
-        view.setUint32(40, count * 2, true);
-        for (var n = 0; n < count; n++) {
-            var t = n / rate;
-            var part = Math.min(frequencies.length - 1, Math.floor(t / (duration / frequencies.length)));
-            var local = (t - part * duration / frequencies.length) / (duration / frequencies.length);
-            var envelope = Math.min(1, local * 12, (1 - local) * 8);
-            var sample = Math.sin(2 * Math.PI * frequencies[part] * t) * envelope * 0.22;
-            view.setInt16(44 + n * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
-        }
-        var binary = "";
-        for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-        return "data:audio/wav;base64," + window.btoa(binary);
-    }
-
-    function updateButton() {
-        button.setAttribute("aria-pressed", enabled ? "true" : "false");
-        button.textContent = enabled ? "♫ SOUND ON" : "♪ SOUND OFF";
-    }
-
-    function removeAutoStartListeners() {
-        document.removeEventListener("click", onFirstInteraction, true);
-        document.removeEventListener("touchstart", onFirstInteraction, true);
-        document.removeEventListener("keydown", onFirstInteraction, true);
-    }
-
-    function playNotes(notes, duration, onSuccess, onFailure) {
-        try {
-            if (!player) player = new Audio();
-            player.pause();
-            player.src = makeToneData(notes, duration);
-            player.currentTime = 0;
-            var result = player.play();
-            if (result && typeof result.then === "function") {
-                result.then(function () {
-                    if (onSuccess) onSuccess();
-                }, function () {
-                    if (onFailure) onFailure();
-                });
-            } else if (onSuccess) {
-                onSuccess();
-            }
-        } catch (e) {
-            if (onFailure) onFailure();
-        }
-    }
-
-    function startAutomaticSound() {
-        if (!autoStartPending || enabled) return;
-        playNotes([220, 329.63, 440, 659.25, 523.25], 1.15, function () {
-            enabled = true;
-            autoStartPending = false;
-            updateButton();
-            removeAutoStartListeners();
-        }, function () {
-            /* Keep waiting for a browser-approved user interaction. */
-        });
-    }
-
-    function onFirstInteraction(event) {
-        if (event && event.target === button) return;
-        startAutomaticSound();
-    }
-
-    button.addEventListener("click", function () {
-        autoStartPending = false;
-        removeAutoStartListeners();
-        enabled = !enabled;
-        updateButton();
-        if (enabled) {
-            playNotes([220, 329.63, 440, 659.25, 523.25], 1.15);
-        } else if (player) {
-            player.pause();
-        }
-    });
-
-    document.addEventListener("click", onFirstInteraction, true);
-    document.addEventListener("touchstart", onFirstInteraction, true);
-    document.addEventListener("keydown", onFirstInteraction, true);
-
-    /* Try audible autoplay immediately; retry after the first user gesture if blocked. */
-    startAutomaticSound();
-
-    document.addEventListener("click", function (event) {
-        if (!enabled || event.target === button) return;
-        var target = event.target;
-        if (target && target.closest && target.closest("a, button, input, select")) {
-            playNotes([880, 1174.66], 0.16);
-        }
-    }, true);
-})();
 </script>
-
+</div>
 </body>
 </html>
